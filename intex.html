@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Даня бебра</title>
+  
+  <!-- Подключение шрифта Montserrat и Inter для выразительной современной типографики -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+  
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Основные переменные для динамического управления скоростью и свечением */
+    :root {
+      --shimmer-duration: 4s;
+      --glow-opacity: 0.55;
+      --glow-blur: 36px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07070b;
+      overflow-x: hidden;
+    }
+
+    /* Градиентный переливающийся текст */
+    .rainbow-text {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(
+        90deg,
+        #ff0055,
+        #ff7700,
+        #ffdd00,
+        #00ff88,
+        #00ccff,
+        #7700ff,
+        #ff00cc,
+        #ff0055
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowFlow var(--shimmer-duration) linear infinite;
+      user-select: none;
+    }
+
+    /* Фоновый слой свечения, повторяющий перелив текста */
+    .rainbow-glow {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(
+        90deg,
+        #ff0055,
+        #ff7700,
+        #ffdd00,
+        #00ff88,
+        #00ccff,
+        #7700ff,
+        #ff00cc,
+        #ff0055
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: blur(var(--glow-blur));
+      opacity: var(--glow-opacity);
+      animation: rainbowFlow var(--shimmer-duration) linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Пауза анимации при активации пользователем */
+    .paused {
+      animation-play-state: paused !important;
+    }
+
+    /* Ключевые кадры плавного непрерывного перелива */
+    @keyframes rainbowFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Кастомная стилизация ползунков (range inputs) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      margin-top: -5px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full text-white flex flex-col justify-between items-center relative selection:bg-fuchsia-500/30">
+
+  <!-- Декоративное фоновое радиальное освещение -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+    <div id="ambient-orb" class="w-[70vw] h-[70vw] max-w-[650px] max-h-[650px] rounded-full bg-gradient-to-tr from-fuchsia-600/10 via-cyan-500/10 to-amber-400/10 blur-3xl transition-opacity duration-500"></div>
+  </div>
+
+  <!-- Верхний ненавязчивый бейдж -->
+  <header class="w-full pt-6 px-4 flex justify-center z-10">
+    <div class="px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md text-xs font-medium tracking-widest uppercase text-zinc-400 flex items-center gap-2">
+      <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="status-label">Перелив активен</span>
+    </div>
+  </header>
+
+  <!-- Центральный блок с переливающейся надписью "Даня бебра" -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 w-full z-10 text-center">
+    <div class="relative inline-flex items-center justify-center py-6">
+      <!-- Слой размытого неонового свечения -->
+      <span
+        id="glow-layer"
+        aria-hidden="true"
+        class="rainbow-glow absolute inset-0 flex items-center justify-center text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none text-center px-2"
+      >
+        Даня бебра
+      </span>
+
+      <!-- Основной четкий текст с радужным градиентом -->
+      <h1
+        id="main-text"
+        class="rainbow-text relative text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none text-center px-2 transition-transform duration-300 hover:scale-[1.02]"
+      >
+        Даня бебра
+      </h1>
+    </div>
+  </main>
+
+  <!-- Нижняя панель управления эффектами -->
+  <footer class="w-full pb-6 px-4 flex justify-center z-10">
+    <div class="w-full max-w-xl rounded-2xl bg-zinc-900/75 border border-white/10 backdrop-blur-xl p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
+      
+      <!-- Кнопка Пауза / Старт -->
+      <button
+        id="toggle-btn"
+        type="button"
+        class="w-full sm:w-auto min-w-[130px] px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 border border-white/10 text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all cursor-pointer"
+        aria-label="Пауза или запуск анимации"
+      >
+        <!-- Иконка паузы (SVG) -->
+        <svg id="icon-pause" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+        <!-- Иконка воспроизведения (SVG, скрыта по умолчанию) -->
+        <svg id="icon-play" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <span id="toggle-text">Пауза</span>
+      </button>
+
+      <!-- Ползунки скорости и интенсивности свечения -->
+      <div class="w-full flex flex-col sm:flex-row items-center gap-4 flex-1">
+        
+        <!-- Контроллер скорости перелива -->
+        <div class="w-full flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs text-zinc-400 font-medium">
+            <span>Скорость</span>
+            <span id="speed-value" class="text-zinc-200">1.0x</span>
+          </div>
+          <input
+            id="speed-slider"
+            type="range"
+            min="0.2"
+            max="3.0"
+            step="0.1"
+            value="1.0"
+            aria-label="Скорость перелива"
+            class="w-full"
+          />
+        </div>
+
+        <!-- Контроллер яркости свечения -->
+        <div class="w-full flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs text-zinc-400 font-medium">
+            <span>Свечение</span>
+            <span id="glow-value" class="text-zinc-200">55%</span>
+          </div>
+          <input
+            id="glow-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value="55"
+            aria-label="Интенсивность свечения"
+            class="w-full"
+          />
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Логика интерактивного управления -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const root = document.documentElement;
+        const mainText = document.getElementById('main-text');
+        const glowLayer = document.getElementById('glow-layer');
+        const ambientOrb = document.getElementById('ambient-orb');
+
+        const toggleBtn = document.getElementById('toggle-btn');
+        const toggleText = document.getElementById('toggle-text');
+        const iconPause = document.getElementById('icon-pause');
+        const iconPlay = document.getElementById('icon-play');
+        const statusDot = document.getElementById('status-dot');
+        const statusLabel = document.getElementById('status-label');
+
+        const speedSlider = document.getElementById('speed-slider');
+        const speedValue = document.getElementById('speed-value');
+
+        const glowSlider = document.getElementById('glow-slider');
+        const glowValue = document.getElementById('glow-value');
+
+        let isPaused = false;
+        const baseDuration = 4; // Базовая длительность цикла в секундах
+
+        // Переключение состояния пауза / воспроизведение
+        toggleBtn.addEventListener('click', () => {
+          isPaused = !isPaused;
+          mainText.classList.toggle('paused', isPaused);
+          glowLayer.classList.toggle('paused', isPaused);
+
+          if (isPaused) {
+            toggleText.textContent = 'Старт';
+            iconPause.classList.add('hidden');
+            iconPlay.classList.remove('hidden');
+            statusDot.classList.remove('bg-emerald-400', 'animate-pulse');
+            statusDot.classList.add('bg-amber-400');
+            statusLabel.textContent = 'На паузе';
+          } else {
+            toggleText.textContent = 'Пауза';
+            iconPlay.classList.add('hidden');
+            iconPause.classList.remove('hidden');
+            statusDot.classList.remove('bg-amber-400');
+            statusDot.classList.add('bg-emerald-400', 'animate-pulse');
+            statusLabel.textContent = 'Перелив активен';
+          }
+        });
+
+        // Изменение скорости перелива градиента
+        speedSlider.addEventListener('input', (e) => {
+          const multiplier = parseFloat(e.target.value);
+          const newDuration = (baseDuration / multiplier).toFixed(2);
+          root.style.setProperty('--shimmer-duration', `${newDuration}s`);
+          speedValue.textContent = `${multiplier.toFixed(1)}x`;
+        });
+
+        // Изменение интенсивности неонового свечения
+        glowSlider.addEventListener('input', (e) => {
+          const percent = parseInt(e.target.value, 10);
+          const opacity = (percent / 100).toFixed(2);
+          const blur = Math.round(16 + (percent / 100) * 36);
+          root.style.setProperty('--glow-opacity', opacity);
+          root.style.setProperty('--glow-blur', `${blur}px`);
+          ambientOrb.style.opacity = opacity;
+          glowValue.textContent = `${percent}%`;
+        });
+      } catch (err) {
+        console.error('Ошибка инициализации интерфейса:', err);
+      }
+    });
+  </script>
+</body>
+</html>
